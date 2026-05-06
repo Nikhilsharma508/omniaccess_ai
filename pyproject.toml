@@ -1,0 +1,24 @@
+[project]
+name = "automate-everything"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "ipykernel>=7.2.0",
+    "mediapipe>=0.10.35",
+    "opencv-python>=4.13.0.92",
+    "pyaudio>=0.2.14",
+    "pyautogui>=0.9.54",
+    "pydantic-settings>=2.14.0",
+    "pynput>=1.8.1",
+    "speechrecognition>=3.16.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
