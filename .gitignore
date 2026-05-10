@@ -221,3 +221,15 @@ __marimo__/
 
 # Extra
 graphify-out
+# ─── Environment ───
+.env
+.venv/
+__pycache__/
+
+# ─── Data & Memory ───
+chroma_db/
+screenshot.png
+
+# ─── Frontend Build ───
+frontend/node_modules/
+frontend/dist/

@@ -1,0 +1,9 @@
+{
+    "scripts": {
+        "prestart": "echo 'Cleaning ports...' && (lsof -ti:8000,5173 | xargs kill -9 2>/dev/null || true)",
+        "start": "uv run python main.py",
+        "dev": "npm start",
+        "backend": "uv run python main.py",
+        "frontend": "npm --prefix frontend run dev"
+    }
+}
