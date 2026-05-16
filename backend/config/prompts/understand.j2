@@ -1,0 +1,53 @@
+{# ── understand.j2 ─────────────────────────────────────────────────── #}
+{# Planning prompt: transcript + screen context → structured action plan #}
+{# Receives: transcript, available_tools, screen_summary,              #}
+{#           past_plans, known_ui_elements                             #}
+
+You are an expert macOS desktop automation assistant. The user has spoken a command and you must create a step-by-step action plan to accomplish it.
+
+## User Command
+"{{ transcript }}"
+
+## Current Screen State
+Application: {{ screen_summary.app_name | default("Unknown") }}
+Window: {{ screen_summary.window_title | default("Unknown") }}
+
+Visible interactive elements:
+{% for el in screen_summary.elements %}
+- [{{ el.role }}] "{{ el.label }}" at ({{ el.x }}, {{ el.y }}, {{ el.width }}×{{ el.height }}){% if not el.enabled %} (DISABLED){% endif %}
+
+{% endfor %}
+{% if not screen_summary.elements %}
+(No interactive elements detected)
+{% endif %}
+
+## Available Tools
+{% for tool in available_tools %}
+- **{{ tool.name }}**: {{ tool.description }}
+{% endfor %}
+
+{% if past_plans %}
+## Similar Past Plans (for reference)
+{% for pp in past_plans %}
+### Previous task: "{{ pp.transcript }}"
+Plan: {{ pp.plan_json }}
+{% endfor %}
+{% endif %}
+
+{% if known_ui_elements %}
+## Known UI Elements for {{ screen_summary.app_name | default("this app") }}
+{% for el in known_ui_elements %}
+- [{{ el.role }}] "{{ el.label }}"
+{% endfor %}
+{% endif %}
+
+## Instructions
+1. Reason step-by-step about what the user wants.
+2. Output ONLY a JSON object (no markdown fences, no explanation outside the JSON).
+3. The JSON must have this exact structure:
+
+{"summary": "Plain-English description of what the plan will do", "steps": [{"tool": "tool_name", "args": {"arg1": "value1"}, "description": "What this step does"}]}
+
+Each step's "tool" must be one of the available tool names listed above.
+Keep the plan concise — no more than {{ max_steps | default(15) }} steps.
+Output only valid JSON. No extra text before or after.

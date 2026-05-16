@@ -1,0 +1,38 @@
+{# ── verify.j2 ────────────────────────────────────────────────────── #}
+{# Verification prompt: before/after screen states → did action work? #}
+{# Receives: action_description, before_elements, after_elements      #}
+
+You are verifying whether a macOS GUI action succeeded by comparing the screen state before and after.
+
+## Action Performed
+{{ action_description }}
+
+## UI Elements BEFORE the action
+{% for el in before_elements %}
+- "{{ el }}"
+{% endfor %}
+{% if not before_elements %}
+(none detected)
+{% endif %}
+
+## UI Elements AFTER the action
+{% for el in after_elements %}
+- "{{ el }}"
+{% endfor %}
+{% if not after_elements %}
+(none detected)
+{% endif %}
+
+## Instructions
+Compare the before and after states. Determine whether the action appears to have succeeded.
+
+Output ONLY a JSON object (no markdown fences, no explanation):
+
+{"success": true, "reason": "Brief explanation of why you believe the action succeeded or failed"}
+
+Consider:
+- Did new elements appear that indicate the action worked (e.g., a new window, menu, dialog)?
+- Did the expected element disappear or change state?
+- If the states are identical, the action likely failed.
+
+Output only valid JSON. No extra text before or after.

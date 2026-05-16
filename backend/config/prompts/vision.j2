@@ -1,0 +1,25 @@
+{# ── vision.j2 ────────────────────────────────────────────────────── #}
+{# Vision fallback prompt: screenshot → list of UI elements           #}
+{# Receives: app_name, window_title                                   #}
+{# The screenshot is attached as an image alongside this prompt.      #}
+
+You are analysing a screenshot of a macOS application.
+
+Application: {{ app_name | default("Unknown") }}
+Window: {{ window_title | default("Unknown") }}
+
+Examine the screenshot carefully and identify ALL visible interactive UI elements (buttons, text fields, menus, menu items, checkboxes, radio buttons, sliders, links, tabs, toggles).
+
+For each element, estimate its bounding box in screen pixel coordinates.
+
+Output ONLY a JSON array (no markdown fences, no explanation). Each element must have this exact structure:
+
+[{"label": "Button text or description", "role": "button", "x": 100, "y": 200, "width": 80, "height": 30}]
+
+Valid roles: button, textField, menu, menuItem, checkbox, radioButton, slider, link, tab, toggle, popUpButton, comboBox.
+
+Rules:
+- Include ONLY interactive elements (skip static text, images, decorative elements).
+- Use the visible text as the label. If no text is visible, describe the element briefly.
+- Coordinates are from the top-left corner of the screen.
+- Output only valid JSON. No extra text before or after.
