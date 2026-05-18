@@ -1,12 +1,12 @@
 """
-Shell actuator — launches apps, runs TTS, and executes shell commands.
+Shell actuator — launches/activates apps, runs TTS, shell commands, clipboard.
 
-Provides three capabilities:
-1. **Launch application** — via ``open -a <name>``.
-2. **Text-to-speech** — via macOS ``say`` command (configurable voice).
-3. **Generic shell command** — with timeout enforcement and stderr capture.
-
-All operations use ``subprocess`` in a sandboxed manner.
+Capabilities:
+  - Launch and activate applications (focus-aware via AppleScript).
+  - Text-to-speech (non-blocking).
+  - Generic shell commands with timeout.
+  - Open URLs in default browser.
+  - Read/write system clipboard.
 """
 
 from __future__ import annotations
@@ -19,24 +19,14 @@ from backend.config.settings import get_settings
 
 logger = logging.getLogger(__name__)
 
-# ── Default timeout for generic shell commands (seconds) ──────────────
 _DEFAULT_TIMEOUT: int = 30
 
 
 def launch_app(app_name: str) -> bool:
-    """Launch a macOS application by name.
+    """Launch a macOS application by name and force it to foreground.
 
-    Uses ``open -a <name>`` which finds the app in /Applications
-    or Spotlight index.
-
-    Args:
-        app_name: Application name (e.g. ``"Safari"``, ``"Finder"``).
-
-    Returns:
-        ``True`` if the command exited successfully.
-
-    Raises:
-        RuntimeError: If the application cannot be found or launched.
+    Uses ``open -a`` followed by AppleScript activate to guarantee
+    the app steals keyboard focus.
     """
     logger.info("Launching application: %s", app_name)
     try:
@@ -51,7 +41,9 @@ def launch_app(app_name: str) -> bool:
             logger.error("Failed to launch '%s': %s", app_name, err)
             raise RuntimeError(f"Could not launch '{app_name}': {err}")
 
-        logger.info("Launched '%s' successfully", app_name)
+        # Force foreground focus via AppleScript
+        activate_app(app_name)
+        logger.info("Launched and activated '%s'", app_name)
         return True
 
     except subprocess.TimeoutExpired:
@@ -62,41 +54,49 @@ def launch_app(app_name: str) -> bool:
         raise RuntimeError("macOS 'open' command not available")
 
 
+def activate_app(app_name: str) -> bool:
+    """Force an application to the foreground via AppleScript.
+
+    Does not launch the app — only brings it forward if already running.
+    """
+    logger.debug("Activating application: %s", app_name)
+    try:
+        subprocess.run(
+            [
+                "osascript", "-e",
+                f'tell application "{app_name}" to activate',
+            ],
+            capture_output=True,
+            text=True,
+            timeout=5,
+        )
+        return True
+    except Exception as exc:
+        logger.warning("Failed to activate '%s': %s", app_name, exc)
+        return False
+
+
 def speak(text: str, voice: str | None = None) -> bool:
-    """Speak text aloud using the macOS ``say`` command.
+    """Speak text aloud using macOS ``say`` command (non-blocking).
 
-    This is used for TTS feedback during workflow execution so the user
-    hears progress without looking at the screen.
-
-    Args:
-        text: The text to speak.
-        voice: macOS voice name (e.g. ``"Samantha"``). Defaults to the
-            value from ``.env`` (``TTS_VOICE``).
-
-    Returns:
-        ``True`` if speech completed, ``False`` if TTS is disabled or
-        the command failed.
+    Fires and forgets — does not wait for speech to finish.
     """
     settings = get_settings()
 
     if not settings.tts_enabled:
-        logger.debug("TTS disabled — skipping speech: '%s'", text[:80])
+        logger.debug("TTS disabled — skipping: '%s'", text[:80])
         return False
 
     voice = voice or settings.tts_voice
-
     logger.debug("Speaking (voice=%s): '%s'", voice, text[:80])
+
     try:
-        subprocess.run(
+        subprocess.Popen(
             ["say", "-v", voice, text],
-            capture_output=True,
-            text=True,
-            timeout=60,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
         )
         return True
-    except subprocess.TimeoutExpired:
-        logger.warning("TTS timed out for: '%s'", text[:80])
-        return False
     except FileNotFoundError:
         logger.error("macOS 'say' command not found")
         return False
@@ -105,28 +105,54 @@ def speak(text: str, voice: str | None = None) -> bool:
         return False
 
 
+def open_url(url: str) -> bool:
+    """Open a URL in the default browser."""
+    logger.info("Opening URL: %s", url[:100])
+    try:
+        subprocess.run(["open", url], capture_output=True, text=True, timeout=10)
+        return True
+    except Exception as exc:
+        logger.error("Failed to open URL: %s", exc)
+        return False
+
+
+def get_clipboard() -> str:
+    """Read the current system clipboard contents."""
+    try:
+        result = subprocess.run(
+            ["pbpaste"],
+            capture_output=True,
+            text=True,
+            timeout=5,
+        )
+        return result.stdout
+    except Exception as exc:
+        logger.error("Failed to read clipboard: %s", exc)
+        return ""
+
+
+def set_clipboard(text: str) -> bool:
+    """Write text to the system clipboard."""
+    try:
+        proc = subprocess.run(
+            ["pbcopy"],
+            input=text,
+            capture_output=True,
+            text=True,
+            timeout=5,
+        )
+        return proc.returncode == 0
+    except Exception as exc:
+        logger.error("Failed to write clipboard: %s", exc)
+        return False
+
+
 def run_shell(
     command: str | list[str],
     timeout: int = _DEFAULT_TIMEOUT,
     **kwargs: Any,
 ) -> subprocess.CompletedProcess[str]:
-    """Execute a shell command in a sandboxed manner.
-
-    Enforces a timeout and captures stderr for logging.  Uses ``shell=False``
-    when a list is provided, ``shell=True`` for string commands.
-
-    Args:
-        command: The command to execute (string or arg list).
-        timeout: Maximum seconds to wait.
-        **kwargs: Additional arguments passed to ``subprocess.run``.
-
-    Returns:
-        The ``CompletedProcess`` result.
-
-    Raises:
-        subprocess.TimeoutExpired: If the command exceeds the timeout.
-        RuntimeError: On other execution failures.
-    """
+    """Execute a shell command with timeout and stderr capture."""
     use_shell = isinstance(command, str)
     logger.debug("Running shell command: %s (timeout=%ds)", command, timeout)
 

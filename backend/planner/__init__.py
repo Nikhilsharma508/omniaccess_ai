@@ -1,6 +1,10 @@
 """
-Planner sub-package.
+Planner sub-package (DEFERRED).
 
-Renders Jinja2 prompts, calls the Ollama LLM, and parses
-structured responses into Pydantic action plans.
+TODO: Re-add when LLM integration begins:
+  - planner.py: Renders Jinja2 prompts, calls Ollama LLM, parses structured JSON plans.
+  - Singleton LLM client (OllamaLLM) with connection pooling.
+  - Singleton embeddings client (OllamaEmbeddings).
+  - call_and_parse() with retry logic for invalid JSON.
+  - Prompt templates in config/prompts/ (understand.j2, verify.j2, vision.j2).
 """

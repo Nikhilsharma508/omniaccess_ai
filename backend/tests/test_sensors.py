@@ -1,8 +1,4 @@
-"""
-Tests for the sensor modules: speech adapter, screen sensor, and vision sensor.
-
-Uses mocks for hardware-dependent APIs (microphone, AX tree, Quartz).
-"""
+"""Tests for sensors — screen sensor and vision sensor."""
 
 from __future__ import annotations
 
@@ -10,144 +6,110 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from backend.models import ScreenSource, ScreenState, UIElement
 
-
-# ── Speech Adapter Tests ─────────────────────────────────────────────
-
-class TestSpeechAdapter:
-    """Test suite for ``sensors/speech_adapter.py``."""
-
-    @patch("backend.sensors.speech_adapter.sr.Microphone")
-    @patch("backend.sensors.speech_adapter.sr.Recognizer")
-    def test_listen_returns_transcript(self, mock_recognizer_cls, mock_mic_cls):
-        """Successful speech recognition returns a transcript string."""
-        from backend.sensors.speech_adapter import listen_for_command
-
-        mock_recognizer = MagicMock()
-        mock_recognizer_cls.return_value = mock_recognizer
-        mock_recognizer.recognize_google.return_value = "open safari"
-
-        mock_mic = MagicMock()
-        mock_mic_cls.return_value.__enter__ = MagicMock(return_value=mock_mic)
-        mock_mic_cls.return_value.__exit__ = MagicMock(return_value=False)
-
-        result = listen_for_command()
-        assert result == "open safari"
-
-    @patch("backend.sensors.speech_adapter.sr.Microphone")
-    @patch("backend.sensors.speech_adapter.sr.Recognizer")
-    def test_listen_raises_on_unintelligible(self, mock_recognizer_cls, mock_mic_cls):
-        """Unintelligible audio raises SpeechUnrecognisedError."""
-        import speech_recognition as sr
-
-        from backend.sensors.speech_adapter import (
-            SpeechUnrecognisedError,
-            listen_for_command,
-        )
-
-        mock_recognizer = MagicMock()
-        mock_recognizer_cls.return_value = mock_recognizer
-        mock_recognizer.recognize_google.side_effect = sr.UnknownValueError()
-
-        mock_mic = MagicMock()
-        mock_mic_cls.return_value.__enter__ = MagicMock(return_value=mock_mic)
-        mock_mic_cls.return_value.__exit__ = MagicMock(return_value=False)
-
-        with pytest.raises(SpeechUnrecognisedError):
-            listen_for_command()
-
-    @patch("backend.sensors.speech_adapter.sr.Microphone")
-    @patch("backend.sensors.speech_adapter.sr.Recognizer")
-    def test_listen_raises_on_network_error(self, mock_recognizer_cls, mock_mic_cls):
-        """Network failure raises SpeechNetworkError."""
-        import speech_recognition as sr
-
-        from backend.sensors.speech_adapter import (
-            SpeechNetworkError,
-            listen_for_command,
-        )
-
-        mock_recognizer = MagicMock()
-        mock_recognizer_cls.return_value = mock_recognizer
-        mock_recognizer.recognize_google.side_effect = sr.RequestError("timeout")
-
-        mock_mic = MagicMock()
-        mock_mic_cls.return_value.__enter__ = MagicMock(return_value=mock_mic)
-        mock_mic_cls.return_value.__exit__ = MagicMock(return_value=False)
-
-        with pytest.raises(SpeechNetworkError):
-            listen_for_command()
-
-
-# ── Screen Sensor Tests ──────────────────────────────────────────────
+# ── Screen Sensor ────────────────────────────────────────────────────
 
 class TestScreenSensor:
-    """Test suite for ``sensors/screen_sensor.py``."""
+    """Tests for screen_sensor.py."""
 
-    def test_screen_state_model_creation(self):
-        """ScreenState can be created with UIElement list."""
-        state = ScreenState(
-            app_name="TestApp",
-            window_title="Test Window",
-            elements=[
-                UIElement(label="OK", role="AXButton", x=100, y=200, width=80, height=30),
-                UIElement(label="Cancel", role="AXButton", x=200, y=200, width=80, height=30),
+    def test_find_element_exact_match_preferred(self):
+        """find_element prefers exact match over substring."""
+        from backend.sensors.screen_sensor import find_element
+
+        screen = {
+            "app_name": "Test",
+            "elements": [
+                {"label": "Bookmark", "role": "AXButton", "ax_ref": None},
+                {"label": "OK", "role": "AXButton", "ax_ref": None},
             ],
-            source=ScreenSource.AX,
-        )
-        assert state.app_name == "TestApp"
-        assert len(state.elements) == 2
-        assert state.source == ScreenSource.AX
+        }
+        result = find_element("OK", screen_state=screen)
+        assert result is not None
+        assert result["label"] == "OK"
 
-    def test_ui_element_excludes_ax_ref_from_json(self):
-        """ax_ref is excluded from JSON serialisation."""
-        el = UIElement(label="Test", role="AXButton", ax_ref=object())
-        data = el.model_dump(mode="json")
-        assert "ax_ref" not in data
+    def test_find_element_substring_fallback(self):
+        """find_element falls back to substring when no exact match."""
+        from backend.sensors.screen_sensor import find_element
 
-    def test_screen_state_json_round_trip(self):
-        """ScreenState can be serialised to JSON and back."""
-        state = ScreenState(
-            app_name="Safari",
-            window_title="Google",
-            elements=[
-                UIElement(label="Search", role="AXTextField"),
+        screen = {
+            "app_name": "Test",
+            "elements": [
+                {"label": "Search Google", "role": "AXTextField", "ax_ref": None},
             ],
-        )
-        json_str = state.model_dump_json()
-        restored = ScreenState.model_validate_json(json_str)
-        assert restored.app_name == "Safari"
-        assert len(restored.elements) == 1
+        }
+        result = find_element("Google", screen_state=screen)
+        assert result is not None
+        assert "Google" in result["label"]
+
+    def test_find_element_not_found(self):
+        """find_element returns None when nothing matches."""
+        from backend.sensors.screen_sensor import find_element
+
+        screen = {
+            "app_name": "Test",
+            "elements": [
+                {"label": "OK", "role": "AXButton", "ax_ref": None},
+            ],
+        }
+        result = find_element("Cancel", screen_state=screen)
+        assert result is None
+
+    def test_find_element_with_role_filter(self):
+        """find_element filters by role."""
+        from backend.sensors.screen_sensor import find_element
+
+        screen = {
+            "app_name": "Test",
+            "elements": [
+                {"label": "Submit", "role": "AXStaticText", "ax_ref": None},
+                {"label": "Submit", "role": "AXButton", "ax_ref": None},
+            ],
+        }
+        result = find_element("Submit", role="AXButton", screen_state=screen)
+        assert result is not None
+        assert result["role"] == "AXButton"
+
+    def test_extract_element_skips_non_interactive(self):
+        """_extract_element returns None for non-interactive roles."""
+        from backend.sensors.screen_sensor import _extract_element
+
+        mock_el = MagicMock()
+        with patch("backend.sensors.screen_sensor._get_ax_attribute") as mock_get:
+            mock_get.return_value = "AXScrollBar"  # Not in _INTERACTIVE_ROLES
+            result = _extract_element(mock_el)
+            assert result is None
 
 
-# ── Vision Sensor Tests ──────────────────────────────────────────────
+# ── Vision Sensor ────────────────────────────────────────────────────
 
 class TestVisionSensor:
-    """Test suite for ``sensors/vision_sensor.py``."""
+    """Tests for vision_sensor.py (screenshot only)."""
 
-    def test_parse_vision_response_valid_json(self):
-        """Valid JSON array of elements parses correctly."""
-        from backend.sensors.vision_sensor import _parse_vision_response
+    def test_capture_screenshot_quartz_fallback(self):
+        """capture_screenshot tries Quartz then mss."""
+        from backend.sensors.vision_sensor import capture_screenshot
 
-        raw = '[{"label": "OK", "role": "button", "x": 100, "y": 200, "width": 80, "height": 30}]'
-        elements = _parse_vision_response(raw)
-        assert len(elements) == 1
-        assert elements[0].label == "OK"
-        assert elements[0].role == "button"
+        # Mock both as failing, should raise RuntimeError
+        with patch("backend.sensors.vision_sensor._capture_screenshot_quartz", return_value=None):
+            with patch("backend.sensors.vision_sensor._capture_screenshot_mss", return_value=None):
+                with pytest.raises(RuntimeError, match="Failed to capture"):
+                    capture_screenshot()
 
-    def test_parse_vision_response_strips_markdown(self):
-        """Markdown-fenced JSON is handled gracefully."""
-        from backend.sensors.vision_sensor import _parse_vision_response
+    def test_capture_screenshot_quartz_success(self):
+        """capture_screenshot returns bytes when Quartz works."""
+        from backend.sensors.vision_sensor import capture_screenshot
 
-        raw = '```json\n[{"label": "Cancel", "role": "button", "x": 0, "y": 0, "width": 50, "height": 25}]\n```'
-        elements = _parse_vision_response(raw)
-        assert len(elements) == 1
-        assert elements[0].label == "Cancel"
+        fake_jpeg = b"\xff\xd8\xff\xe0test_jpeg_data"
+        with patch("backend.sensors.vision_sensor._capture_screenshot_quartz", return_value=fake_jpeg):
+            result = capture_screenshot()
+            assert result == fake_jpeg
 
-    def test_parse_vision_response_invalid_json(self):
-        """Invalid JSON returns an empty list."""
-        from backend.sensors.vision_sensor import _parse_vision_response
+    def test_capture_screenshot_mss_fallback(self):
+        """capture_screenshot falls back to mss when Quartz fails."""
+        from backend.sensors.vision_sensor import capture_screenshot
 
-        elements = _parse_vision_response("not json at all")
-        assert elements == []
+        fake_jpeg = b"\xff\xd8\xff\xe0mss_jpeg_data"
+        with patch("backend.sensors.vision_sensor._capture_screenshot_quartz", return_value=None):
+            with patch("backend.sensors.vision_sensor._capture_screenshot_mss", return_value=fake_jpeg):
+                result = capture_screenshot()
+                assert result == fake_jpeg

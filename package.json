@@ -1,9 +1,10 @@
 {
     "scripts": {
-        "prestart": "echo 'Cleaning ports...' && (lsof -ti:8000,5173 | xargs kill -9 2>/dev/null || true)",
-        "start": "uv run python main.py",
-        "dev": "npm start",
-        "backend": "uv run python main.py",
-        "frontend": "npm --prefix frontend run dev"
+        "clean": "echo 'Cleaning ports...' && (lsof -ti:8000,3000 | xargs kill -9 2>/dev/null || true)",
+        "start": "npm run clean && uv run python -m backend.main",
+        "dev": "npm run start",
+        "backend": "npm run clean && uv run python -m backend.main",
+        "frontend": "npm run clean && cd frontend && npm run dev",
+        "dev:all": "npm run clean && uv run python -m backend.main & cd frontend && npm run dev & wait"
     }
 }

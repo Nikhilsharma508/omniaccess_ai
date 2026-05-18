@@ -1,6 +1,9 @@
 """
 Sensors sub-package.
 
-Captures input from the environment: speech (microphone),
-screen state (AX tree), and visual fallback (screenshots + vision LLM).
+Active: screen_sensor (AX tree), vision_sensor (screenshot capture only).
+
+TODO: Re-add when LLM integration begins:
+  - speech_adapter.py: Microphone → speech_recognition → transcript.
+  - vision_sensor.capture_vision_state(): Screenshot → Ollama vision model → UIElement list.
 """

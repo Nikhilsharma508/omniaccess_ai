@@ -91,3 +91,12 @@ def check_accessibility(*, open_settings: bool = True) -> None:
         "macOS Accessibility permission is required. "
         "Grant access in System Settings → Privacy & Security → Accessibility."
     )
+
+
+if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO)
+    try:
+        check_accessibility(open_settings=False)
+        print("\n✅ Accessibility permission is granted!")
+    except AccessibilityPermissionError as e:
+        print(f"\n❌ {e}")

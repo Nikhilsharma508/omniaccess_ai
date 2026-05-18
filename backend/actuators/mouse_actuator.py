@@ -1,15 +1,13 @@
 """
-Mouse / keyboard actuator — coordinate-based GUI interaction.
+Mouse/keyboard actuator — coordinate-based GUI interaction.
 
-Uses three layers in priority order:
-1. ``pyautogui`` — high-level convenience (click, scroll, move with
-   human-like motion, failsafe enabled).
-2. ``pynput`` — keyboard/mouse event listening (used by
-   ``wait_for_element`` tool to detect user interruption).
-3. ``Quartz CGEvent`` — low-level mouse events for system-owned UI
-   (dock, menu bar) where ``pyautogui`` sometimes fails.
-
-A small configurable delay follows each action so the UI can respond.
+Capabilities:
+  - Left, right, and double click.
+  - Click at exact coordinates.
+  - Scroll up/down.
+  - Drag from one point to another.
+  - Move mouse without clicking.
+  - Press single keys and keyboard shortcuts.
 """
 
 from __future__ import annotations
@@ -24,7 +22,7 @@ logger = logging.getLogger(__name__)
 
 # ── Safety ────────────────────────────────────────────────────────────
 pyautogui.FAILSAFE = True
-pyautogui.PAUSE = 0.1  # small pause after each pyautogui call
+pyautogui.PAUSE = 0.05
 
 # ── Post-action delay (seconds) ──────────────────────────────────────
 _POST_ACTION_DELAY: float = 0.3
@@ -32,27 +30,14 @@ _POST_ACTION_DELAY: float = 0.3
 
 class ClickType(str, enum.Enum):
     """Supported click action types."""
-
     LEFT = "left"
     RIGHT = "right"
     DOUBLE = "double"
 
 
 def _centre(x: float, y: float, width: float, height: float) -> tuple[int, int]:
-    """Compute the centre pixel of a bounding box.
-
-    Args:
-        x: Origin X.
-        y: Origin Y.
-        width: Box width.
-        height: Box height.
-
-    Returns:
-        ``(cx, cy)`` integer pixel coordinates.
-    """
-    cx = int(x + width / 2)
-    cy = int(y + height / 2)
-    return cx, cy
+    """Compute the centre pixel of a bounding box."""
+    return int(x + width / 2), int(y + height / 2)
 
 
 def click(
@@ -62,20 +47,7 @@ def click(
     height: float = 0,
     click_type: ClickType = ClickType.LEFT,
 ) -> bool:
-    """Click at the centre of a bounding box.
-
-    Falls back to ``Quartz CGEvent`` if ``pyautogui`` fails.
-
-    Args:
-        x: Bounding-box origin X.
-        y: Bounding-box origin Y.
-        width: Bounding-box width (0 = treat x/y as exact point).
-        height: Bounding-box height.
-        click_type: LEFT, RIGHT, or DOUBLE.
-
-    Returns:
-        ``True`` on success, ``False`` on failure.
-    """
+    """Click at the centre of a bounding box. Falls back to Quartz if needed."""
     cx, cy = _centre(x, y, width, height) if (width or height) else (int(x), int(y))
 
     try:
@@ -93,38 +65,44 @@ def click(
     except pyautogui.FailSafeException:
         logger.warning("pyautogui failsafe triggered — mouse moved to corner")
         return False
-
     except Exception as exc:
         logger.warning("pyautogui click failed, trying Quartz: %s", exc)
         return _quartz_click(cx, cy, click_type)
 
 
-def scroll(
+def click_at(x: float, y: float) -> bool:
+    """Left-click at exact x,y coordinates."""
+    return click(x, y, 0, 0, ClickType.LEFT)
+
+
+def double_click(
     x: float,
     y: float,
+    width: float = 0,
+    height: float = 0,
+) -> bool:
+    """Double-click at the centre of a bounding box."""
+    return click(x, y, width, height, ClickType.DOUBLE)
+
+
+def scroll(
+    x: float | None = None,
+    y: float | None = None,
     width: float = 0,
     height: float = 0,
     direction: str = "down",
     amount: int = 3,
 ) -> bool:
-    """Scroll at a screen position.
+    """Scroll at a screen position (or current position if x, y are None)."""
+    if x is not None and y is not None:
+        cx, cy = _centre(x, y, width, height) if (width or height) else (int(x), int(y))
+        pyautogui.moveTo(cx, cy)
+    else:
+        cx, cy = pyautogui.position()
 
-    Args:
-        x: Region origin X.
-        y: Region origin Y.
-        width: Region width.
-        height: Region height.
-        direction: ``"up"`` or ``"down"``.
-        amount: Number of scroll steps.
-
-    Returns:
-        ``True`` on success.
-    """
-    cx, cy = _centre(x, y, width, height) if (width or height) else (int(x), int(y))
     clicks = amount if direction == "up" else -amount
 
     try:
-        pyautogui.moveTo(cx, cy)
         pyautogui.scroll(clicks)
         logger.info("Scrolled %s by %d at (%d, %d)", direction, amount, cx, cy)
         time.sleep(_POST_ACTION_DELAY)
@@ -135,16 +113,7 @@ def scroll(
 
 
 def move_to(x: float, y: float, duration: float = 0.3) -> bool:
-    """Move the mouse cursor with human-like motion.
-
-    Args:
-        x: Target X coordinate.
-        y: Target Y coordinate.
-        duration: Animation duration in seconds.
-
-    Returns:
-        ``True`` on success.
-    """
+    """Move the mouse cursor with human-like motion."""
     try:
         pyautogui.moveTo(int(x), int(y), duration=duration)
         logger.debug("Mouse moved to (%d, %d)", int(x), int(y))
@@ -154,23 +123,73 @@ def move_to(x: float, y: float, duration: float = 0.3) -> bool:
         return False
 
 
+def drag(
+    x1: float,
+    y1: float,
+    x2: float,
+    y2: float,
+    duration: float = 0.5,
+) -> bool:
+    """Drag from (x1, y1) to (x2, y2)."""
+    try:
+        pyautogui.moveTo(int(x1), int(y1), duration=0.1)
+        pyautogui.drag(
+            int(x2 - x1),
+            int(y2 - y1),
+            duration=duration,
+            button="left",
+        )
+        logger.info("Dragged from (%d,%d) to (%d,%d)", int(x1), int(y1), int(x2), int(y2))
+        time.sleep(_POST_ACTION_DELAY)
+        return True
+    except Exception as exc:
+        logger.error("Drag failed: %s", exc, exc_info=True)
+        return False
+
+
+def key_press(key: str) -> bool:
+    """Press a single key (e.g. 'enter', 'tab', 'escape', 'backspace', 'left')."""
+    try:
+        pyautogui.press(key)
+        logger.info("Key pressed: %s", key)
+        return True
+    except Exception as exc:
+        logger.error("key_press failed: %s", exc, exc_info=True)
+        return False
+
+
+def hotkey(*keys: str) -> bool:
+    """Press a keyboard shortcut (e.g. hotkey('command', 'c') for Cmd+C)."""
+    try:
+        pyautogui.hotkey(*keys)
+        logger.info("Hotkey pressed: %s", "+".join(keys))
+        return True
+    except Exception as exc:
+        logger.error("hotkey failed: %s", exc, exc_info=True)
+        return False
+
+
+def type_text(text: str, interval: float = 0.02) -> bool:
+    """Type a string character by character via keyboard simulation."""
+    try:
+        pyautogui.write(text, interval=interval)
+        logger.info("Typed: '%s'", text[:50])
+        return True
+    except Exception as exc:
+        logger.error("type_text failed: %s", exc, exc_info=True)
+        return False
+
+
+def get_screen_size() -> tuple[int, int]:
+    """Return screen dimensions as (width, height)."""
+    size = pyautogui.size()
+    return size.width, size.height
+
+
 def _quartz_click(cx: int, cy: int, click_type: ClickType) -> bool:
-    """Low-level click using Quartz CGEvent.
-
-    Used as fallback for system-owned UI (dock, menu bar) where
-    ``pyautogui`` sometimes fails.
-
-    Args:
-        cx: Centre X pixel.
-        cy: Centre Y pixel.
-        click_type: LEFT, RIGHT, or DOUBLE.
-
-    Returns:
-        ``True`` on success, ``False`` on failure.
-    """
+    """Low-level click using Quartz CGEvent (fallback)."""
     try:
         from Quartz import (  # type: ignore[import-untyped]
-            CGEventCreate,
             CGEventCreateMouseEvent,
             CGEventPost,
             CGEventSetIntegerValueField,

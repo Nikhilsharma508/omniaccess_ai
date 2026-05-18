@@ -131,7 +131,7 @@ wheels = [
 [[package]]
 name = "automate-everything"
 version = "0.1.0"
-source = { virtual = "." }
+source = { editable = "." }
 dependencies = [
     { name = "chromadb" },
     { name = "diskcache" },

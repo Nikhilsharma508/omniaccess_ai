@@ -233,3 +233,4 @@ screenshot.png
 # ─── Frontend Build ───
 frontend/node_modules/
 frontend/dist/
+automate_everything.egg-info
