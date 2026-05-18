@@ -233,4 +233,10 @@ screenshot.png
 # ─── Frontend Build ───
 frontend/node_modules/
 frontend/dist/
+
+# ---- Extra ---
 automate_everything.egg-info
+.claude/
+docs/
+data/
+.DS_Store/
