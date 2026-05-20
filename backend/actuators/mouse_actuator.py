@@ -187,7 +187,7 @@ def get_screen_size() -> tuple[int, int]:
 
 
 def _quartz_click(cx: int, cy: int, click_type: ClickType) -> bool:
-    """Low-level click using Quartz CGEvent (fallback)."""
+    """Low-level click using Quartz CGEvent (fallback)., when high level fails (pyautogui)."""
     try:
         from Quartz import (  # type: ignore[import-untyped]
             CGEventCreateMouseEvent,
@@ -235,3 +235,18 @@ def _quartz_click(cx: int, cy: int, click_type: ClickType) -> bool:
     except Exception as exc:
         logger.error("Quartz click failed: %s", exc, exc_info=True)
         return False
+
+# writing main
+if __name__ == "__main__":
+    # Test functions
+    print("Testing mouse_actuator...")
+    print("Screen size:", get_screen_size())
+    # click(100, 100)
+    # double_click(100, 100)
+    scroll(100, 100, direction="down", amount=5)
+    move_to(100, 100)
+    drag(100, 100, 200, 200)
+    key_press("enter")
+    # hotkey("command", "a")
+    # type_text("Hello, World!")
+    print("Mouse_actuator tests completed.")

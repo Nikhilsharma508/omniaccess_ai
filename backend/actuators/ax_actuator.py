@@ -1,18 +1,17 @@
 """
-AX actuator — interacts with UI elements via macOS Accessibility APIs.
+AX actuator — macOS Accessibility actions and exception types.
 
 Capabilities:
-  - Press (click) an AX element.
-  - Set the value of an AX text field.
-  - Show the context menu for an AX element.
+  - click_element: Find a UI element by label/role and click it (AX → mouse fallback).
+  - right_click:   Find a UI element and open its context menu (AX → mouse fallback).
 
-Requires an AX reference (ax_ref) obtained from the screen sensor.
+Exception types (AXActionError, MissingAXRefError) are imported by executor.py
+to distinguish AX failures from generic errors.
 """
 
 from __future__ import annotations
 
 import logging
-from typing import Any
 
 logger = logging.getLogger(__name__)
 
@@ -22,93 +21,157 @@ class AXActionError(Exception):
 
 
 class MissingAXRefError(AXActionError):
-    """Raised when the element has no AX reference."""
+    """Raised when the element dict has no 'ax_ref' key."""
 
 
-def _ensure_ax_ref(element: dict) -> Any:
-    """Extract and validate the AX reference from an element dict.
+def click_element(label: str, role: str = "") -> str:
+    """Find a UI element by label/role and click it.
 
-    Raises MissingAXRefError if no ax_ref is present.
-    """
-    ax_ref = element.get("ax_ref") if isinstance(element, dict) else getattr(element, "ax_ref", None)
-    if ax_ref is None:
-        raise MissingAXRefError(
-            f"Element '{element.get('label', '?')}' has no AX reference — "
-            f"cannot perform AX action."
-        )
-    return ax_ref
+    Strategy:
+      1. Capture the live AX tree via screen_sensor.
+      2. Try AXPress via ApplicationServices (most reliable).
+      3. Fall back to a physical mouse click at the element's centre.
 
+    Args:
+        label: Text label of the element (exact or substring).
+        role:  Optional AX role filter (e.g. "AXButton").
 
-def press(element: dict) -> None:
-    """Perform the AXPress action on an element (equivalent to a click).
+    Returns:
+        Human-readable result string.
 
     Raises:
-        MissingAXRefError: If the element has no ax_ref.
-        AXActionError: If the AXPress action fails.
+        ValueError: If no matching element is found.
+        AXActionError: If pyobjc is unavailable.
     """
-    ax_ref = _ensure_ax_ref(element)
+    from backend.sensors import screen_sensor
 
+    screen = screen_sensor.capture_screen_state()
+    element = screen_sensor.find_element(label, role, screen)
+
+    if element is None:
+        raise ValueError(f"Element not found: label='{label}', role='{role}'")
+
+    # Try AX first
     try:
-        from ApplicationServices import (  # type: ignore[import-untyped]
-            AXUIElementPerformAction,
-        )
-    except ImportError as exc:
-        raise AXActionError("pyobjc not available") from exc
+        ax_ref = element.get("ax_ref")
+        if ax_ref is None:
+            raise MissingAXRefError("No ax_ref on element")
 
-    err = AXUIElementPerformAction(ax_ref, "AXPress")
-    if err != 0:
-        raise AXActionError(
-            f"AXPress failed for '{element.get('label', '?')}' (error code {err})"
-        )
+        from ApplicationServices import AXUIElementPerformAction  # type: ignore[import-untyped]
 
-    logger.info("AX pressed: '%s'", element.get("label", "?"))
+        err = AXUIElementPerformAction(ax_ref, "AXPress")
+        if err == 0:
+            logger.info("Clicked '%s' via AX", element.get("label"))
+            return f"Clicked '{element.get('label')}' via AX"
+    except Exception as exc:
+        logger.debug("AX click failed, falling back to mouse: %s", exc)
+
+    # Mouse fallback
+    from backend.actuators import mouse_actuator
+
+    success = mouse_actuator.click(
+        element["x"], element["y"],
+        element["width"], element["height"],
+        mouse_actuator.ClickType.LEFT,
+    )
+    if success:
+        return f"Clicked '{element.get('label')}' via mouse"
+    return f"Failed to click '{element.get('label')}'"
 
 
-def set_value(element: dict, value: str) -> None:
-    """Set the AXValue attribute (for text fields / text areas).
+def right_click(label: str, role: str = "") -> str:
+    """Find a UI element and open its context menu.
+
+    Strategy:
+      1. Capture the live AX tree via screen_sensor.
+      2. Try AXShowMenu via ApplicationServices.
+      3. Fall back to a physical right mouse click.
+
+    Args:
+        label: Text label of the element.
+        role:  Optional AX role filter.
+
+    Returns:
+        Human-readable result string.
 
     Raises:
-        MissingAXRefError: If the element has no ax_ref.
-        AXActionError: If setting the value fails.
+        ValueError: If no matching element is found.
     """
-    ax_ref = _ensure_ax_ref(element)
+    from backend.sensors import screen_sensor
+    from backend.actuators import mouse_actuator
+
+    screen = screen_sensor.capture_screen_state()
+    element = screen_sensor.find_element(label, role, screen)
+
+    if element is None:
+        raise ValueError(f"Element not found: label='{label}', role='{role}'")
+
+    # Try AX ShowMenu
+    try:
+        ax_ref = element.get("ax_ref")
+        if ax_ref:
+            from ApplicationServices import AXUIElementPerformAction  # type: ignore[import-untyped]
+
+            err = AXUIElementPerformAction(ax_ref, "AXShowMenu")
+            if err == 0:
+                logger.info("Right-clicked '%s' via AX", element.get("label"))
+                return f"Opened context menu for '{element.get('label')}' via AX"
+    except Exception as exc:
+        logger.debug("AX ShowMenu failed, falling back to mouse: %s", exc)
+
+    # Mouse fallback
+    success = mouse_actuator.click(
+        element["x"], element["y"],
+        element["width"], element["height"],
+        mouse_actuator.ClickType.RIGHT,
+    )
+    if success:
+        return f"Right-clicked '{element.get('label')}' via mouse"
+    return f"Failed to right-click '{element.get('label')}'"
+
+
+if __name__ == "__main__":
+    # ── Exception hierarchy ───────────────────────────────────────────
+    try:
+        raise AXActionError("AXPress returned error code -25200")
+    except AXActionError as e:
+        print(f"AXActionError:     {e}")
 
     try:
-        from ApplicationServices import (  # type: ignore[import-untyped]
-            AXUIElementSetAttributeValue,
-        )
-    except ImportError as exc:
-        raise AXActionError("pyobjc not available") from exc
+        raise MissingAXRefError("element 'OK Button' has no ax_ref")
+    except MissingAXRefError as e:
+        print(f"MissingAXRefError: {e}")
 
-    err = AXUIElementSetAttributeValue(ax_ref, "AXValue", value)
-    if err != 0:
-        raise AXActionError(
-            f"AXSetValue failed for '{element.get('label', '?')}' (error code {err})"
-        )
-
-    logger.info("AX setValue: '%s' → '%s'", element.get("label", "?"), value[:50])
-
-
-def show_menu(element: dict) -> None:
-    """Perform AXShowMenu action (right-click context menu).
-
-    Raises:
-        MissingAXRefError: If the element has no ax_ref.
-        AXActionError: If the action fails.
-    """
-    ax_ref = _ensure_ax_ref(element)
-
+    # MissingAXRefError IS-A AXActionError
     try:
-        from ApplicationServices import (  # type: ignore[import-untyped]
-            AXUIElementPerformAction,
-        )
-    except ImportError as exc:
-        raise AXActionError("pyobjc not available") from exc
+        raise MissingAXRefError("caught via base class")
+    except AXActionError as e:
+        print(f"Via base class:    {e}")
 
-    err = AXUIElementPerformAction(ax_ref, "AXShowMenu")
-    if err != 0:
-        raise AXActionError(
-            f"AXShowMenu failed for '{element.get('label', '?')}' (error code {err})"
-        )
+    # ── click_element / right_click with a missing element ────────────
+    # (No real AX tree available here — demonstrates the ValueError path.)
+    class _FakeSensor:  # minimal shim so we don't need a live display
+        @staticmethod
+        def capture_screen_state():
+            return {"app_name": "FakeApp", "elements": []}
+        @staticmethod
+        def find_element(label, role="", screen_state=None):
+            return None
 
-    logger.info("AX showMenu: '%s'", element.get("label", "?"))
+    import backend.sensors.screen_sensor as _ss_orig
+    import sys, types
+    _fake_mod = types.ModuleType("backend.sensors.screen_sensor")
+    _fake_mod.capture_screen_state = _FakeSensor.capture_screen_state
+    _fake_mod.find_element = _FakeSensor.find_element
+    sys.modules["backend.sensors.screen_sensor"] = _fake_mod
+
+    for fn, name in [(click_element, "click_element"), (right_click, "right_click")]:
+        try:
+            fn("Save Button")
+        except ValueError as e:
+            print(f"{name}('Save Button') → ValueError: {e}")
+
+    # Restore real module
+    sys.modules["backend.sensors.screen_sensor"] = _ss_orig
+
+    print("ax_actuator smoke test done.")

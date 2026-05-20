@@ -1,0 +1,3717 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>UI Accessibility Element Visualizer</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 30px; background-color: #f5f7fa; color: #333; }
+        h1 { color: #2c3e50; margin-bottom: 5px; }
+        .subtitle { color: #7f8c8d; margin-bottom: 25px; }
+        .search-container { margin-bottom: 20px; }
+        input { padding: 12px 15px; width: 350px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; }
+        .card { background: white; border-radius: 8px; padding: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-left: 5px solid #3498db; display: flex; flex-direction: column; }
+        .card.AXTextArea { border-left-color: #e67e22; grid-column: 1 / -1; } /* Full span for big note fields */
+        .card.AXLink { border-left-color: #2ecc71; }
+        .card.AXStaticText { border-left-color: #7f8c8d; }
+        .role-badge { align-self: flex-start; padding: 3px 8px; background: #e1f0fa; color: #2980b9; font-size: 11px; font-weight: bold; border-radius: 4px; margin-bottom: 12px; }
+        .card.AXTextArea .role-badge { background: #fdebd0; color: #d35400; }
+        .card.AXLink .role-badge { background: #d4efdf; color: #27ae60; }
+        .label-text { font-size: 14px; font-weight: 500; line-height: 1.5; word-break: break-word; white-space: pre-wrap; }
+        .card.AXTextArea .label-text { font-family: monospace; font-size: 13px; background: #fafafa; padding: 12px; border-radius: 4px; border: 1px solid #eee; max-height: 300px; overflow-y: auto; }
+        .empty-label { color: #bbb; font-style: italic; }
+        .meta-info { margin-top: auto; font-size: 11px; color: #95a5a6; border-top: 1px solid #eee; padding-top: 10px; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+    <h1>Accessibility Tree Elements</h1>
+    <div class="subtitle">Visual layout tracking UI layer objects</div>
+    
+    <div class="search-container">
+        <input type="text" id="searchBox" placeholder="Search roles, text updates, links..." onkeyup="filterCards()">
+    </div>
+
+    <div class="grid" id="cardsGrid">
+        
+    <div class="card AXStaticText">
+        <span class="role-badge">AXStaticText</span>
+        <div class="label-text">Edited: 19 May 2026 at 1:43 PM</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (392.5, 320.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXTextArea">
+        <span class="role-badge">AXTextArea</span>
+        <div class="label-text">Marriage toxin
+Fill the excel what you did, in org 
+
+Ai Game
+Before reading an article to ensure it’s an AI written or not
+Reading the articles/YouTube channels and find out there finding and tell the there correctness of predictions in stocks
+
+https://youtu.be/FHtho-PF8Bw?si=FUAsFi1g6-ANQ0uN
+https://youtu.be/lJxn9xW3gUE?si=JvglHY14xKiPDIuh
+https://www.youtube.com/watch?v=rjEJeYCasHs
+https://youtu.be/scJ4mobwjBQ?si=_7MBeTngst7UckaE
+https://youtu.be/hHjmr_YOqnU?si=Tz81D9Ms5xQI-dc6
+
+https://youtu.be/X13jHMZPIA0?si=xENKlqPEYJuP1tEf
+
+Start stocks
+
+Market mix modelling where public data is available 
+Make it in Germany
+
+
+How the project know where to connect, means with the help of screen shot how it will know where to proceed.
+
+Look for api integration for different platforms (meta, google etc), then how we can develop the report</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (214.0, 312.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXLink">
+        <span class="role-badge">AXLink</span>
+        <div class="label-text">https://youtu.be/FHtho-PF8Bw?si=FUAsFi1g6-ANQ0uN</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (260.0, 480.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXLink">
+        <span class="role-badge">AXLink</span>
+        <div class="label-text">https://youtu.be/lJxn9xW3gUE?si=JvglHY14xKiPDIuh</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (260.0, 497.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXLink">
+        <span class="role-badge">AXLink</span>
+        <div class="label-text">https://www.youtube.com/watch?v=rjEJeYCasHs</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (260.0, 514.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXLink">
+        <span class="role-badge">AXLink</span>
+        <div class="label-text">https://youtu.be/scJ4mobwjBQ?si=_7MBeTngst7UckaE</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (260.0, 531.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXLink">
+        <span class="role-badge">AXLink</span>
+        <div class="label-text">https://youtu.be/hHjmr_YOqnU?si=Tz81D9Ms5xQI-dc6</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (260.0, 548.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXLink">
+        <span class="role-badge">AXLink</span>
+        <div class="label-text">https://youtu.be/X13jHMZPIA0?si=xENKlqPEYJuP1tEf</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (260.0, 584.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXButton">
+        <span class="role-badge">AXButton</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (751.0, 344.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXButton">
+        <span class="role-badge">AXButton</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (751.0, 344.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXButton">
+        <span class="role-badge">AXButton</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (754.0, 714.5)
+        </div>
+    </div>
+    
+
+    <div class="card AXButton">
+        <span class="role-badge">AXButton</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (754.0, 347.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXToolbar">
+        <span class="role-badge">AXToolbar</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (214.0, 292.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXButton">
+        <span class="role-badge">AXButton</span>
+        <div class="label-text">Format</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (466.0, 292.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXButton">
+        <span class="role-badge">AXButton</span>
+        <div class="label-text">Checklist</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (511.0, 292.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXButton">
+        <span class="role-badge">AXButton</span>
+        <div class="label-text">Table</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (551.0, 292.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXPopUpButton">
+        <span class="role-badge">AXPopUpButton</span>
+        <div class="label-text">more toolbar items</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (723.0, 299.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXButton">
+        <span class="role-badge">AXButton</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (232.0, 310.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXButton">
+        <span class="role-badge">AXButton</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (278.0, 310.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXButton">
+        <span class="role-badge">AXButton</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (255.0, 310.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXStaticText">
+        <span class="role-badge">AXStaticText</span>
+        <div class="label-text">Marriage toxin</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (306.0, 292.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenu">
+        <span class="role-badge">AXMenu</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">About This Mac</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">System Information</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">System Settings…</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">App Store</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Recent Items</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenu">
+        <span class="role-badge">AXMenu</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Applications</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Antigravity</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Show “Antigravity” in Finder</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Calculator</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Show “Calculator” in Finder</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Finder</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Show “Finder” in Finder</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Google Chrome</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Show “Google Chrome” in Finder</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Microsoft Edge</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Show “Microsoft Edge” in Finder</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Notes</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Show “Notes” in Finder</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Preview</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Show “Preview” in Finder</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Safari</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Show “Safari” in Finder</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">System Settings</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Show “System Settings” in Finder</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Visual Studio Code</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Show “Visual Studio Code” in Finder</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Documents</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">.claude</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Show “.claude” in Finder</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">aadhar front.jpg</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Show “aadhar front.jpg” in Finder</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">automate_everything</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Show “automate_everything” in Finder</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">claude_desktop_config.json</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Show “claude_desktop_config.json” in Finder</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">CX_Management_project</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Show “CX_Management_project” in Finder</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Data Science Work</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Show “Data Science Work” in Finder</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">nikhil-sharma-resume</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Show “nikhil-sharma-resume” in Finder</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">test</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Show “test” in Finder</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">ui_visualizer.html</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Show “ui_visualizer.html” in Finder</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">verdict.md</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Show “verdict.md” in Finder</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Servers</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Macintosh HD</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Clear Menu</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Force Quit…</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Force Quit Notes</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Sleep</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Restart…</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Restart</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Shut Down…</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Shut Down</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Lock Screen</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Log Out Nikhil Sharma…</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Log Out Nikhil Sharma</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenu">
+        <span class="role-badge">AXMenu</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">About Notes</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Settings…</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Accounts…</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Close All Locked Notes</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Services</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenu">
+        <span class="role-badge">AXMenu</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">No Services Apply</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Services Settings…</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Hide Notes</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Hide Others</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Show All</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Quit Notes</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Quit and Keep Windows</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenu">
+        <span class="role-badge">AXMenu</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">New Note</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">New Folder</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">New Smart Folder</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">More</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenu">
+        <span class="role-badge">AXMenu</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">New Smart Folder with Tag Selection</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Convert Folder to Smart Folder</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Share</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenu">
+        <span class="role-badge">AXMenu</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Note “Marriage toxin”</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Close</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Close All</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Insert from iPhone or iPad</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenu">
+        <span class="role-badge">AXMenu</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Take Photo</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Scan Documents</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Add Sketch</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Import to Notes…</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Import Markdown...</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Export as</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenu">
+        <span class="role-badge">AXMenu</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">PDF</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Markdown</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Open in Pages</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Pin Note</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Lock Note</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Duplicate Note</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Print…</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenu">
+        <span class="role-badge">AXMenu</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Undo</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Redo</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Cut</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Copy</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Paste</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Paste and Match Style</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Paste and Retain Style</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Delete</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Rename</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Select All</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Attach File…</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Add Link…</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Record Audio…</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Rename Attachment…</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Find</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenu">
+        <span class="role-badge">AXMenu</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Note List Search…</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Find…</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Find and Replace…</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Find Next</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Find Previous</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Use Selection for Find</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Jump to Selection</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Spelling and Grammar</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenu">
+        <span class="role-badge">AXMenu</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Show Spelling and Grammar</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Check Document Now</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Check Spelling While Typing</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Check Grammar With Spelling</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Correct Spelling Automatically</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Substitutions</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenu">
+        <span class="role-badge">AXMenu</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Show Substitutions</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Smart Copy/Paste</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Smart Quotes</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Smart Lists</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Smart Dashes</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Smart Links</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Smart Tags</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Text Replacement</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Transformations</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenu">
+        <span class="role-badge">AXMenu</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Make Uppercase</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Make Lowercase</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Capitalise</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Speech</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenu">
+        <span class="role-badge">AXMenu</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Start Speaking</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Stop Speaking</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">AutoFill</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenu">
+        <span class="role-badge">AXMenu</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Contact…</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Passwords…</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Credit Card…</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Start Dictation</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Emoji & Symbols</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenu">
+        <span class="role-badge">AXMenu</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Title</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Heading</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Subheading</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Body</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Monostyled</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Bulleted List</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Dashed List</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Numbered List</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Block Quote</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Block Quote</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Checklist</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Mark as Ticked</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">More</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenu">
+        <span class="role-badge">AXMenu</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Tick All</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Untick All</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Move Ticked to Bottom</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Delete Ticked</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Move Item</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenu">
+        <span class="role-badge">AXMenu</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Up</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Down</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Table</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Convert to Text</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Reverse Table Direction</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Show Note with Light Background</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Font</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenu">
+        <span class="role-badge">AXMenu</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Show Fonts</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Bold</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Italic</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Underline</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Strikethrough</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Highlight</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Bigger</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Smaller</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Baseline</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenu">
+        <span class="role-badge">AXMenu</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Use Default</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Superscript</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Subscript</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Show Colours</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Copy Style</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Paste Style</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Remove Style</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Text</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenu">
+        <span class="role-badge">AXMenu</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Align Left</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Centre</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Justify</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Align Right</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Writing Direction</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenu">
+        <span class="role-badge">AXMenu</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Paragraph</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Default</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Left to Right</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Right to Left</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Selection</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Default</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Left to Right</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Right to Left</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Indentation</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenu">
+        <span class="role-badge">AXMenu</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Increase</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Decrease</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Maths Results</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenu">
+        <span class="role-badge">AXMenu</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Insert Results</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Suggest Results</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Off</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenu">
+        <span class="role-badge">AXMenu</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">as List</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">as Gallery</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Recent Notes</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenu">
+        <span class="role-badge">AXMenu</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Previous Note</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Next Note</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Marriage toxin</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Clear Menu</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Sort By</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenu">
+        <span class="role-badge">AXMenu</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Default</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Date Edited</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Date Created</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Title</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Newest First</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Oldest First</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Group By Date</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenu">
+        <span class="role-badge">AXMenu</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Default</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">On</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Off</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Hide Folders</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Show Note Count</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Attachment View</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenu">
+        <span class="role-badge">AXMenu</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Set All to Small</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Set All to Large</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Show Attachments Browser</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Show in Note</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Show Highlights</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Show Note Activity</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Show Folder Activity</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Zoom In</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Zoom Out</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Actual Size</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Hide Toolbar</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Customise Toolbar…</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Enter Full Screen</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenu">
+        <span class="role-badge">AXMenu</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Minimise</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Minimise All</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Zoom</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Zoom All</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Fill</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Centre</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Move & Resize</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenu">
+        <span class="role-badge">AXMenu</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Halves</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Left</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Right</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Top</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Bottom</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Quarters</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Top Left</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Top Right</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Bottom Left</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Bottom Right</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Arrange</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Left & Right</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Left & Quarters</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Right & Left</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Right & Quarters</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Top & Bottom</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Top & Quarters</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Bottom & Top</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Bottom & Quarters</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Quarters</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Return to Previous Size</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Full-Screen Tile</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenu">
+        <span class="role-badge">AXMenu</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Left of Screen</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Right of Screen</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Remove Window from Set</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Keep on Top</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Notes</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Photo Browser</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Bring All to Front</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Arrange in Front</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Marriage toxin</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenu">
+        <span class="role-badge">AXMenu</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXTextField">
+        <span class="role-badge">AXTextField</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 931.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXButton">
+        <span class="role-badge">AXButton</span>
+        <div class="label-text">Search</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 934.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Notes Help</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text empty-label">[Empty Component Label]</div>
+        <div class="meta-info">
+            Status: <strong>Disabled</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Using Tags</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+
+    <div class="card AXMenuItem">
+        <span class="role-badge">AXMenuItem</span>
+        <div class="label-text">Using Smart Folders</div>
+        <div class="meta-info">
+            Status: <strong>Active</strong> | Coordinates: (0.0, 956.0)
+        </div>
+    </div>
+    
+    </div>
+
+    <script>
+        function filterCards() {
+            let input = document.getElementById('searchBox').value.toLowerCase();
+            let cards = document.getElementsByClassName('card');
+            for (let card of cards) {
+                let text = card.innerText.toLowerCase();
+                card.style.display = text.includes(input) ? "" : "none";
+            }
+        }
+    </script>
+</body>
+</html>

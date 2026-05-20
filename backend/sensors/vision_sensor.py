@@ -1,14 +1,17 @@
 """
-Vision sensor — screenshot capture only.
+Vision sensor — screenshot capture.
 
-Captures full-desktop screenshots via Quartz (preferred) or mss (fallback).
-Returns JPEG bytes. No LLM analysis.
+Capabilities:
+  - capture_screenshot:     Full-desktop JPEG bytes (Quartz → mss fallback).
+  - capture_screenshot_b64: Base64-encoded JPEG string, with optional save-to-disk.
 """
 
 from __future__ import annotations
 
+import base64
 import io
 import logging
+import os
 
 logger = logging.getLogger(__name__)
 
@@ -99,3 +102,39 @@ def capture_screenshot() -> bytes:
     raise RuntimeError(
         "Failed to capture screenshot — both Quartz and mss are unavailable."
     )
+
+
+def capture_screenshot_b64(save_path: str = "") -> str:
+    """Capture a screenshot and return it as a base64-encoded JPEG string.
+
+    Optionally saves the raw JPEG bytes to disk before encoding.
+
+    Args:
+        save_path: If non-empty, writes the JPEG to this file path.
+
+    Returns:
+        Base64-encoded JPEG string.
+    """
+    data = capture_screenshot()
+    if save_path:
+        with open(save_path, "wb") as f:
+            f.write(data)
+        logger.info("Screenshot saved: %s (%d bytes)", os.path.abspath(save_path), len(data))
+    return base64.b64encode(data).decode("utf-8")
+
+
+if __name__ == "__main__":
+    import tempfile
+
+    # capture_screenshot — raw bytes
+    print("Capturing screenshot (raw bytes)...")
+    raw = capture_screenshot()
+    print(f"  JPEG size: {len(raw):,} bytes")
+
+    # capture_screenshot_b64 — base64 + save to a temp file
+    tmp = tempfile.mktemp(suffix=".jpg")
+    b64 = capture_screenshot_b64(save_path=tmp)
+    print(f"  Base64 length: {len(b64)} chars")
+    print(f"  Saved to: {tmp}  (exists={os.path.exists(tmp)})")
+
+    print("vision_sensor smoke test done.")

@@ -1,13 +1,12 @@
 """
 Task executor — runs a list of tool steps sequentially.
 
-Maps 22 tool names to actuator/sensor functions.
+Maps 31 tool names to actuator/sensor functions.
 No LLM, no graph, no Pydantic. Just direct function calls.
 """
 
 from __future__ import annotations
 
-import base64
 import logging
 import time
 from typing import Any, Callable
@@ -18,7 +17,7 @@ logger = logging.getLogger(__name__)
 def _build_registry() -> dict[str, Callable]:
     """Build the tool name → function mapping."""
     from backend.actuators import ax_actuator, mouse_actuator, shell_actuator
-    from backend.sensors import screen_sensor, vision_sensor
+    from backend.sensors import screen_sensor, system_sensor, vision_sensor
 
     return {
         # ── Navigation ────────────────────────────────────────────
@@ -27,8 +26,8 @@ def _build_registry() -> dict[str, Callable]:
         "open_url": lambda url: shell_actuator.open_url(url),
 
         # ── Clicking ──────────────────────────────────────────────
-        "click_element": _click_element,
-        "right_click": _right_click,
+        "click_element": lambda label, role="": ax_actuator.click_element(label, role),
+        "right_click":   lambda label, role="": ax_actuator.right_click(label, role),
         "double_click": lambda x, y, width=0, height=0: mouse_actuator.double_click(x, y, width, height),
         "click_at": lambda x, y: mouse_actuator.click_at(x, y),
 
@@ -44,20 +43,31 @@ def _build_registry() -> dict[str, Callable]:
 
         # ── Observation & Waiting ────────────────────────────────
         "capture_screen": lambda: screen_sensor.capture_screen_state(),
-        "capture_screenshot": _capture_screenshot_b64,
+        "capture_screenshot": lambda save_path="": vision_sensor.capture_screenshot_b64(save_path),
         "find_element": lambda label, role="": screen_sensor.find_element(label, role),
-        "wait_for_element": _wait_for_element,
+        "wait_for_element": lambda label, role="", timeout=10.0: screen_sensor.wait_for_element(label, role, timeout),
         "get_frontmost_app": lambda: screen_sensor.get_frontmost_app(),
         "get_screen_size": lambda: mouse_actuator.get_screen_size(),
 
-        # ── Clipboard ────────────────────────────────────────────
+        # ── Clipboard ────────────────────────────────────────────────
         "get_clipboard": lambda: shell_actuator.get_clipboard(),
         "set_clipboard": lambda text: shell_actuator.set_clipboard(text),
 
-        # ── System ───────────────────────────────────────────────
-        "delay": lambda seconds: time.sleep(seconds) or True,
-        "run_shell": lambda command, timeout=30: _run_shell(command, timeout),
-        "speak": lambda text: shell_actuator.speak(text),
+        # ── System actions ─────────────────────────────────────────
+        "delay":          lambda seconds: time.sleep(seconds) or True,
+        "run_shell":      lambda command, timeout=30: _run_shell(command, timeout),
+        "speak":          lambda text: shell_actuator.speak(text),
+        "quit_app":       lambda app_name, force=False: shell_actuator.quit_app(app_name, force),
+        "set_volume":     lambda level: shell_actuator.set_volume(level),
+        "set_brightness": lambda level: shell_actuator.set_brightness(level),
+        "set_dark_mode":  lambda enable: shell_actuator.set_dark_mode(enable),
+        "send_keystroke": lambda key, modifiers=None: shell_actuator.send_keystroke(key, modifiers),
+
+        # ── System sensing ─────────────────────────────────────────
+        "get_running_apps":  lambda: system_sensor.get_running_apps(),
+        "is_app_installed":  lambda app_name: system_sensor.is_app_installed(app_name),
+        "get_system_stats":  lambda: system_sensor.get_system_stats(),
+        "is_dark_mode":      lambda: system_sensor.is_dark_mode(),
     }
 
 
@@ -79,137 +89,12 @@ def get_tool_names() -> list[str]:
 
 
 # ── Internal tool implementations ─────────────────────────────────────
-
-def _click_element(label: str, role: str = "") -> str:
-    """Find an element by label/role and click it (AX first, then mouse)."""
-    from backend.actuators import ax_actuator
-    from backend.actuators.ax_actuator import MissingAXRefError
-    from backend.sensors import screen_sensor
-
-    screen = screen_sensor.capture_screen_state()
-    element = screen_sensor.find_element(label, role, screen)
-
-    if element is None:
-        raise ValueError(f"Element not found: label='{label}', role='{role}'")
-
-    # Try AX first
-    try:
-        from backend.actuators import ax_actuator
-        from backend.actuators.ax_actuator import MissingAXRefError
-
-        ax_ref = element.get("ax_ref")
-        if ax_ref is None:
-            raise MissingAXRefError("No AX ref")
-
-        # Build a minimal object for ax_actuator (it expects UIElement)
-        # We call the AX API directly instead
-        from ApplicationServices import AXUIElementPerformAction  # type: ignore[import-untyped]
-
-        err = AXUIElementPerformAction(ax_ref, "AXPress")
-        if err == 0:
-            logger.info("Clicked '%s' via AX", element.get("label"))
-            return f"Clicked '{element.get('label')}' via AX"
-    except Exception as exc:
-        logger.debug("AX click failed, falling back to mouse: %s", exc)
-
-    # Fall back to mouse
-    from backend.actuators import mouse_actuator
-
-    success = mouse_actuator.click(
-        element["x"], element["y"],
-        element["width"], element["height"],
-        mouse_actuator.ClickType.LEFT,
-    )
-    if success:
-        return f"Clicked '{element.get('label')}' via mouse"
-    return f"Failed to click '{element.get('label')}'"
-
-
-def _right_click(label: str, role: str = "") -> str:
-    """Find an element and right-click it (AX ShowMenu, then mouse)."""
-    from backend.sensors import screen_sensor
-    from backend.actuators import mouse_actuator
-
-    screen = screen_sensor.capture_screen_state()
-    element = screen_sensor.find_element(label, role, screen)
-
-    if element is None:
-        raise ValueError(f"Element not found: label='{label}', role='{role}'")
-
-    # Try AX ShowMenu
-    try:
-        ax_ref = element.get("ax_ref")
-        if ax_ref:
-            from ApplicationServices import AXUIElementPerformAction  # type: ignore[import-untyped]
-
-            err = AXUIElementPerformAction(ax_ref, "AXShowMenu")
-            if err == 0:
-                logger.info("Right-clicked '%s' via AX", element.get("label"))
-                return f"Opened context menu for '{element.get('label')}' via AX"
-    except Exception as exc:
-        logger.debug("AX ShowMenu failed: %s", exc)
-
-    # Fall back to mouse right-click
-    success = mouse_actuator.click(
-        element["x"], element["y"],
-        element["width"], element["height"],
-        mouse_actuator.ClickType.RIGHT,
-    )
-    if success:
-        return f"Right-clicked '{element.get('label')}' via mouse"
-    return f"Failed to right-click '{element.get('label')}'"
-
-
-def _wait_for_element(
-    label: str,
-    role: str = "",
-    timeout: float = 10.0,
-    poll_interval: float = 0.5,
-) -> str:
-    """Poll the AX tree until an element with the given label appears."""
-    from backend.sensors import screen_sensor
-
-    label_lower = label.lower()
-    deadline = time.time() + timeout
-
-    while time.time() < deadline:
-        try:
-            screen = screen_sensor.capture_screen_state()
-            for el in screen.get("elements", []):
-                el_label = el.get("label", "").lower()
-                label_match = label_lower in el_label if label_lower else True
-                role_match = el.get("role", "").lower() == role.lower() if role else True
-                if label_match and role_match:
-                    return (
-                        f"Found '{el.get('label')}' ({el.get('role')}) "
-                        f"at ({el.get('x')}, {el.get('y')})"
-                    )
-        except Exception as exc:
-            logger.warning("AX poll failed: %s", exc)
-
-        time.sleep(poll_interval)
-
-    return f"Timeout: element '{label}' not found after {timeout}s"
-
-
-def _capture_screenshot_b64(save_path: str = "") -> str:
-    """Take a screenshot and return it as a base64 string, optionally saving to disk."""
-    from backend.sensors import vision_sensor
-    import os
-
-    data = vision_sensor.capture_screenshot()
-    if save_path:
-        with open(save_path, "wb") as f:
-            f.write(data)
-        return f"Saved {len(data)} bytes to {os.path.abspath(save_path)}"
-    
-    return base64.b64encode(data).decode("utf-8")
-
+# Only thin wrappers remain here. All complex logic lives in the
+# respective actuator/sensor module.
 
 def _run_shell(command: str, timeout: int = 30) -> str:
-    """Run a shell command and return stdout."""
+    """Run a shell command and return stdout as a plain string."""
     from backend.actuators import shell_actuator
-
     result = shell_actuator.run_shell(command, timeout=timeout)
     return result.stdout.strip()
 

@@ -5,11 +5,13 @@ Capabilities:
   - Capture the full AX tree of the frontmost app.
   - Find elements by label/role.
   - Get the frontmost app name.
+  - Wait/poll for an element to appear within a timeout.
 """
 
 from __future__ import annotations
 
 import logging
+import time
 from typing import Any
 
 logger = logging.getLogger(__name__)
@@ -54,10 +56,15 @@ def _extract_element(ax_el: Any) -> dict | None:
     if not role or role not in _INTERACTIVE_ROLES:
         return None
 
+    subrole = _get_ax_attribute(ax_el, "AXSubrole") or ""
+    role_desc = _get_ax_attribute(ax_el, "AXRoleDescription") or ""
+
     label = (
         _get_ax_attribute(ax_el, "AXTitle")
         or _get_ax_attribute(ax_el, "AXDescription")
         or _get_ax_attribute(ax_el, "AXValue")
+        or subrole
+        or role_desc
         or ""
     )
     if isinstance(label, str):
@@ -66,13 +73,28 @@ def _extract_element(ax_el: Any) -> dict | None:
     x, y, w, h = 0.0, 0.0, 0.0, 0.0
     position = _get_ax_attribute(ax_el, "AXPosition")
     size = _get_ax_attribute(ax_el, "AXSize")
-    if position is not None and size is not None:
+    if position is not None:
         try:
-            x = float(position.x) if hasattr(position, "x") else 0.0
-            y = float(position.y) if hasattr(position, "y") else 0.0
-            w = float(size.width) if hasattr(size, "width") else 0.0
-            h = float(size.height) if hasattr(size, "height") else 0.0
-        except (AttributeError, TypeError):
+            from ApplicationServices import AXValueGetValue, AXValueGetType  # type: ignore[import-untyped]
+            val_type = AXValueGetType(position)
+            if val_type == 1:  # kAXValueTypeCGPoint
+                ok, val = AXValueGetValue(position, val_type, None)
+                if ok:
+                    x = float(val.x)
+                    y = float(val.y)
+        except Exception:
+            pass
+
+    if size is not None:
+        try:
+            from ApplicationServices import AXValueGetValue, AXValueGetType  # type: ignore[import-untyped]
+            val_type = AXValueGetType(size)
+            if val_type == 2:  # kAXValueTypeCGSize
+                ok, val = AXValueGetValue(size, val_type, None)
+                if ok:
+                    w = float(val.width)
+                    h = float(val.height)
+        except Exception:
             pass
 
     enabled = _get_ax_attribute(ax_el, "AXEnabled")
@@ -82,6 +104,8 @@ def _extract_element(ax_el: Any) -> dict | None:
     return {
         "label": str(label),
         "role": str(role),
+        "subrole": str(subrole),
+        "role_desc": str(role_desc),
         "x": x,
         "y": y,
         "width": w,
@@ -108,7 +132,7 @@ def _traverse(ax_el: Any, elements: list[dict], max_depth: int = 15) -> None:
 
 def capture_screen_state() -> dict:
     """Capture the current screen's AX tree.
-
+    NOTE: The origin according to these lies at bottom left.
     Returns a dict with: app_name, window_title, elements (list of dicts).
     """
     try:
@@ -192,3 +216,76 @@ def find_element(
             return el
 
     return None
+
+
+def wait_for_element(
+    label: str,
+    role: str = "",
+    timeout: float = 10.0,
+    poll_interval: float = 0.5,
+) -> str:
+    """Poll the AX tree until an element with the given label appears.
+
+    Useful when a UI element takes time to render (e.g. after a button click).
+
+    Args:
+        label:         Text to search for (substring match).
+        role:          Optional AX role filter.
+        timeout:       Maximum seconds to wait before giving up.
+        poll_interval: Seconds between AX tree captures.
+
+    Returns:
+        Description string of the found element, or a timeout message.
+    """
+    label_lower = label.lower()
+    deadline = time.time() + timeout
+
+    while time.time() < deadline:
+        try:
+            screen = capture_screen_state()
+            for el in screen.get("elements", []):
+                el_label = el.get("label", "").lower()
+                label_match = label_lower in el_label if label_lower else True
+                role_match = el.get("role", "").lower() == role.lower() if role else True
+                if label_match and role_match:
+                    return (
+                        f"Found '{el.get('label')}' ({el.get('role')}) "
+                        f"at ({el.get('x')}, {el.get('y')})"
+                    )
+        except Exception as exc:
+            logger.warning("AX poll failed: %s", exc)
+
+        time.sleep(poll_interval)
+
+    return f"Timeout: element '{label}' not found after {timeout}s"
+
+
+if __name__ == "__main__":
+    # get_frontmost_app — works without Accessibility permission denial
+    time.sleep(3)
+    app = get_frontmost_app()
+    print(f"Frontmost app: {app}")
+
+    # capture_screen_state — requires Accessibility permission
+    print("Capturing AX tree...")
+    state = capture_screen_state()
+    print(f"  app_name:     {state['app_name']}")
+    print(f"  window_title: {state['window_title']}")
+    # count the len where the enabled is True
+    enabled_count = len([el for el in state['elements'] if el['enabled']])
+    print(f"  elements:     {len(state['elements'])} elements found")
+    print(f" Interative element: {enabled_count}")
+
+    # find_element — search the freshly captured tree
+    print(f"  elements:     {state['elements']}")
+    # if state["elements"]:
+    #     first = state["elements"][0]
+    #     found = find_element(first["label"], screen_state=state)
+    #     print(f"  find_element('{first['label']}'): {found['role'] if found else 'not found'}")
+
+    # wait_for_element — instant hit using the already-captured state
+    # (We exercise the timeout path so we don't hang)
+    result = wait_for_element("__nonexistent_element_xyz__", timeout=1.0, poll_interval=0.3)
+    print(f"  wait_for_element (timeout test): {result}")
+
+    print("screen_sensor smoke test done.")
